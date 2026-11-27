@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tulse Hill AP Service Hub</title>
+<style>
+:root{--n0:#050d1f;--n1:#0a1b3d;--n2:#12306a;--ice:#8fd3ff;--ice2:#cfeaff;--ink:#eaf3ff;--mute:#9db3d3;--line:rgba(143,211,255,.22);--glass:rgba(12,30,66,.36);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1200px 700px at 20% -10%,var(--n2),transparent 60%),radial-gradient(900px 600px at 100% 100%,#0d3b7a,transparent 55%),linear-gradient(180deg,var(--n1),var(--n0));overflow-x:hidden}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:conic-gradient(from 0deg at 50% 40%,transparent,rgba(63,182,255,.18),transparent 35%,rgba(120,140,255,.16),transparent 70%,rgba(90,230,220,.14),transparent);filter:blur(60px);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.sky{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#stars{position:absolute;inset:0}
+.star{position:absolute;border-radius:50%;background:#eaf5ff;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15}}
+.moon{position:absolute;top:9%;right:12%;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#dff0ff 55%,#a9cdf2);box-shadow:0 0 60px 20px rgba(160,205,255,.28),0 0 140px 60px rgba(120,170,255,.12);animation:moon 6s ease-in-out infinite alternate}
+@keyframes moon{to{box-shadow:0 0 80px 28px rgba(160,205,255,.4),0 0 180px 80px rgba(120,170,255,.16)}}
+.cloud{position:absolute;left:0;height:60px;border-radius:60px;background:rgba(160,195,240,.1);filter:blur(14px);animation:drift linear infinite}
+.c1{top:14%;width:340px;animation-duration:90s}.c2{top:26%;width:260px;animation-duration:120s;animation-delay:-40s}.c3{top:8%;width:420px;animation-duration:150s;animation-delay:-90s}
+@keyframes drift{from{transform:translateX(-500px)}to{transform:translateX(110vw)}}
+.scene{position:fixed;left:0;right:0;bottom:0;width:100%;height:56vh;overflow:visible;z-index:1;pointer-events:none}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 8s ease-in-out infinite alternate}
+label,.lead,.hint,.fine{text-shadow:0 1px 8px rgba(5,13,31,.95)}
+.hero{text-align:center;max-width:760px}
+.shell.hero{padding-top:4vh}
+.hero h1{font-size:clamp(26px,6.5vw,44px);font-weight:600;letter-spacing:.04em;white-space:nowrap;margin:10px 0 6px}
+.hero .lead{margin:0 auto 16px;font-size:14px;max-width:440px}
+.btn.big{font-size:15px;padding:14px 26px;border-radius:99px;animation:bpulse 2.6s ease-in-out infinite}
+@keyframes bpulse{50%{box-shadow:0 14px 44px rgba(80,170,255,.6),0 0 0 10px rgba(143,211,255,.12)}}
+.modal{position:fixed;inset:0;z-index:10;display:none;overflow-y:auto;padding:4vh 14px;background:rgba(3,9,22,.5);backdrop-filter:blur(3px)}
+.modal.open{display:flex;animation:fade .25s both}
+@keyframes fade{from{opacity:0}}
+.panel{position:relative;width:100%;max-width:500px;margin:auto}
+.panel .card{background:rgba(10,24,52,.93)}
+.x{position:absolute;top:7px;right:9px;z-index:2;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:rgba(5,13,31,.6);color:var(--ink);font-size:15px;line-height:1;padding:0;cursor:pointer}
+.scene.p{height:46vh}
+@media (max-width:600px){.moon{top:30%;right:8%;width:56px;height:56px}}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.win.on{animation:flick 6s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:1}45%{opacity:.8}50%{opacity:1}}
+.lamp{animation:lamp 4s ease-in-out infinite alternate}
+@keyframes lamp{from{opacity:.65}to{opacity:1}}
+.walker{animation:walk 55s linear infinite}
+@keyframes walk{from{transform:translateX(-80px)}to{transform:translateX(1280px)}}
+.bob{animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-2px)}}
+.shell{position:relative;z-index:2;max-width:500px;margin:0 auto;padding:22px 16px 24px}
+.badge{display:inline-flex;gap:8px;align-items:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ice2);border:1px solid var(--line);background:var(--glass);padding:6px 14px;border-radius:99px;backdrop-filter:blur(8px)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--ice);box-shadow:0 0 12px var(--ice);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35;transform:scale(.7)}}
+h1{font:600 clamp(30px,7vw,44px)/1.02 Georgia,"Times New Roman",serif;margin:12px 0 6px;background:linear-gradient(100deg,#fff,var(--ice),#fff 60%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 7s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.lead{color:var(--mute);margin:0 0 14px;max-width:520px}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:16px;backdrop-filter:blur(5px);box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06);animation:rise .7s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--ice);margin:13px 0 6px}
+label:first-child{margin-top:0}
+input,textarea{width:100%;color:var(--ink);background:rgba(5,13,31,.55);border:1px solid var(--line);border-radius:14px;padding:9px 12px;font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--ice);box-shadow:0 0 0 4px rgba(143,211,255,.16)}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.tile,.seg button{font:inherit;font-size:13px;color:var(--ink);background:rgba(5,13,31,.45);border:1px solid var(--line);border-radius:12px;padding:7px 10px;cursor:pointer;text-align:left;transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+.tile:hover,.seg button:hover{transform:translateY(-2px);border-color:var(--ice)}
+.tile.on,.seg button.on{background:linear-gradient(135deg,rgba(143,211,255,.28),rgba(80,120,255,.25));border-color:var(--ice);box-shadow:0 0 18px rgba(143,211,255,.25)}
+.seg{display:flex;gap:8px;flex-wrap:wrap}.seg button{flex:1 1 90px;text-align:center}
+.seg button[data-v=Urgent].on{border-color:#ff8f8f;box-shadow:0 0 18px rgba(255,120,120,.3)}
+.btn{position:relative;overflow:hidden;font:600 15px inherit;font-family:inherit;color:#04122b;background:linear-gradient(135deg,var(--ice2),var(--ice) 55%,#6fa8ff);border:0;border-radius:14px;padding:15px 26px;cursor:pointer;box-shadow:0 10px 30px rgba(80,170,255,.35);transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block;text-align:center}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px rgba(80,170,255,.5)}
+.btn:active{transform:scale(.98)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);transform:skewX(-20deg);animation:sweep 3.2s infinite}
+@keyframes sweep{60%,100%{left:140%}}
+.btn.ghost{background:transparent;color:var(--ice2);border:1px solid var(--line);box-shadow:none}.btn.ghost::after{display:none}
+.hint{margin-top:14px;font-size:13px;color:var(--ice2);min-height:20px}
+.fine{font-size:12px;color:var(--mute);margin:14px 0 0}
+.done{display:none;text-align:center;padding:34px 22px}
+.done h2{font:600 30px Georgia,serif;margin:10px 0 6px}
+.ref{display:inline-block;font:600 14px ui-monospace,Menlo,monospace;color:var(--ice);border:1px dashed var(--line);border-radius:10px;padding:5px 12px;margin:6px 0 14px}
+.flake{font-size:46px;animation:float 4s ease-in-out infinite;display:inline-block}
+@keyframes float{50%{transform:translateY(-8px) rotate(12deg)}}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:3;text-align:center;color:var(--mute);font-size:13px;padding:14px 16px 12px;background:linear-gradient(transparent,rgba(5,13,31,.75))}
+footer b{color:var(--ice2);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+<div class="sky" aria-hidden="true"><div id="stars"></div><div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div></div>
+<svg class="scene" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+<defs>
+<linearGradient id="brick" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#80586a"/><stop offset="1" stop-color="#553a4e"/></linearGradient>
+<pattern id="bricks" width="28" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H28M0 6.5H28M14 .5V6.5M0 6.5V12M28 6.5V12" stroke="rgba(10,15,40,.3)" fill="none"/></pattern>
+<linearGradient id="lit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffeabd"/><stop offset="1" stop-color="#ffb85a"/></linearGradient>
+<linearGradient id="dark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2c4a80"/><stop offset="1" stop-color="#0f1c3b"/></linearGradient>
+<radialGradient id="leaf" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#2d7a8c"/><stop offset="1" stop-color="#0f3445"/></radialGradient>
+<linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305f"/><stop offset="1" stop-color="#050d1f"/></linearGradient>
+<radialGradient id="lampglow"><stop offset="0" stop-color="#ffd68c" stop-opacity=".6"/><stop offset="1" stop-color="#ffd68c" stop-opacity="0"/></radialGradient>
+<pattern id="rail" x="0" y="416" width="14" height="34" patternUnits="userSpaceOnUse"><path d="M7 6V34" stroke="#0a1530" stroke-width="2.4"/><path d="M7 0L10 7H4Z" fill="#0a1530"/></pattern>
+</defs>
+<rect x="150" y="196" width="880" height="252" fill="url(#brick)"/>
+<rect x="150" y="196" width="880" height="252" fill="url(#bricks)"/>
+<rect x="142" y="182" width="896" height="16" rx="3" fill="#4a3347"/>
+<rect x="142" y="182" width="896" height="3" fill="#8fd3ff" opacity=".4"/>
+<rect x="150" y="298" width="880" height="10" fill="#3c2a3c"/>
+<rect x="150" y="440" width="880" height="8" fill="#2f2236"/>
+<rect x="575" y="166" width="7" height="18" fill="#2f2236"/><rect x="718" y="166" width="7" height="18" fill="#2f2236"/>
+<ellipse class="lamp" cx="650" cy="154" rx="120" ry="28" fill="#8fd3ff" fill-opacity=".1"/>
+<rect x="555" y="138" width="190" height="30" rx="6" fill="#0b1a38" stroke="#8fd3ff" stroke-width="2"/>
+<rect x="559" y="142" width="182" height="22" rx="4" fill="none" stroke="#8fd3ff" stroke-opacity=".35"/>
+<text x="650" y="158" text-anchor="middle" font-size="16" font-weight="700" letter-spacing="2" fill="#e6f4ff" font-family="Georgia,serif">TULSE HILL AP</text>
+<g id="wins"></g>
+<ellipse class="lamp" cx="690" cy="446" rx="130" ry="16" fill="#ffcf7a" fill-opacity=".14"/>
+<path d="M606 440V340Q606 306 690 306Q774 306 774 340V440Z" fill="#14244a" stroke="#9db3d3" stroke-width="3"/>
+<rect x="628" y="340" width="56" height="100" fill="url(#lit)"/><rect x="696" y="340" width="56" height="100" fill="url(#lit)"/>
+<rect x="686" y="340" width="8" height="100" fill="#14244a"/><rect x="628" y="384" width="124" height="4" fill="#14244a"/>
+<rect x="628" y="296" width="124" height="24" rx="5" fill="#0b1a38" stroke="#8fd3ff" stroke-opacity=".6"/>
+<text x="690" y="312" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1" fill="#cfeaff" font-family="Georgia,serif">TULSE HILL AP</text>
+<g fill="#0e3a48"><ellipse cx="190" cy="432" rx="70" ry="22"/><ellipse cx="330" cy="436" rx="60" ry="18"/><ellipse cx="860" cy="434" rx="64" ry="20"/><ellipse cx="960" cy="436" rx="56" ry="18"/></g>
+<g fill="#8fd3ff" opacity=".1"><ellipse cx="190" cy="424" rx="50" ry="8"/><ellipse cx="860" cy="427" rx="44" ry="7"/></g>
+<rect x="110" y="416" width="496" height="34" fill="url(#rail)"/><rect x="774" y="416" width="316" height="34" fill="url(#rail)"/>
+<g fill="#0a1530"><rect x="110" y="424" width="496" height="3"/><rect x="110" y="443" width="496" height="3"/><rect x="774" y="424" width="316" height="3"/><rect x="774" y="443" width="316" height="3"/></g>
+<rect x="-4000" y="448" width="9200" height="72" fill="url(#ground)"/><rect x="-4000" y="448" width="9200" height="3" fill="#2c4a7a" opacity=".8"/>
+<path d="M-4000 478H5200M200 451V478M520 451V478M840 451V478M1160 451V478M40 478V520M360 478V520M680 478V520M1000 478V520" stroke="#0a1530" stroke-opacity=".5" fill="none"/>
+<g class="sway" style="animation-duration:9s">
+<path d="M104 520C108 430 116 340 122 250L142 250C140 340 140 430 146 520Z" fill="#2b1f33"/>
+<g fill="#0c2a39"><circle cx="50" cy="236" r="66"/><circle cx="125" cy="150" r="84"/><circle cx="215" cy="196" r="74"/><circle cx="170" cy="262" r="60"/><circle cx="255" cy="256" r="50"/></g>
+<g fill="url(#leaf)"><circle cx="60" cy="226" r="56"/><circle cx="130" cy="145" r="72"/><circle cx="212" cy="190" r="62"/><circle cx="168" cy="252" r="50"/><circle cx="250" cy="250" r="40"/></g>
+<g fill="#8fd3ff" opacity=".1"><circle cx="105" cy="120" r="30"/><circle cx="190" cy="160" r="22"/></g>
+</g>
+<g transform="translate(-170 0)"><g class="sway" style="animation-duration:11s;animation-delay:-3s">
+<path d="M462 520C464 400 466 300 468 170L480 170C480 300 478 400 482 520Z" fill="#2b1f33"/>
+<path d="M474 230L430 170M474 200L520 150" stroke="#2b1f33" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="#0c2a39"><circle cx="430" cy="150" r="38"/><circle cx="492" cy="118" r="46"/><circle cx="532" cy="168" r="34"/></g>
+<g fill="url(#leaf)"><circle cx="432" cy="146" r="30"/><circle cx="492" cy="114" r="38"/><circle cx="530" cy="164" r="26"/></g>
+</g></g>
+<g class="sway" style="animation-duration:10s;animation-delay:-6s">
+<path d="M1026 520C1028 440 1030 360 1032 260L1048 260C1048 360 1046 440 1050 520Z" fill="#2b1f33"/>
+<g fill="#0c2a39"><circle cx="965" cy="215" r="64"/><circle cx="1035" cy="150" r="82"/><circle cx="1115" cy="200" r="74"/><circle cx="1075" cy="265" r="58"/><circle cx="1000" cy="270" r="47"/></g>
+<g fill="url(#leaf)"><circle cx="968" cy="210" r="54"/><circle cx="1038" cy="145" r="70"/><circle cx="1112" cy="195" r="62"/><circle cx="1072" cy="258" r="46"/><circle cx="1002" cy="264" r="36"/></g>
+<g fill="#8fd3ff" opacity=".1"><circle cx="1010" cy="115" r="28"/><circle cx="1100" cy="170" r="22"/></g>
+</g>
+<circle class="lamp" cx="1139" cy="332" r="110" fill="url(#lampglow)"/>
+<rect x="1157" y="332" width="6" height="120" fill="#0a1530"/><path d="M1160 334H1139" stroke="#0a1530" stroke-width="5"/><rect x="1128" y="327" width="22" height="9" rx="3" fill="#ffe3a3"/>
+<g class="walker"><g transform="translate(0,494)"><g class="bob" fill="#16305f" stroke="#8fd3ff" stroke-opacity=".5" stroke-width=".8">
+<circle cx="0" cy="-52" r="6.5"/><path d="M-8 -44Q0 -48 8 -44L7 -20H-7Z"/><path d="M-5 -20V0M5 -20V0" stroke-width="4" stroke-linecap="round" fill="none"/></g></g></g>
+</svg>
+<div class="shell hero">
+ <span class="badge"><i></i>Tulse Hill Approved Premises</span>
+ <h1>Service Hub</h1>
+ <p class="lead">Send your request in one place. The admin team will email you with the next steps and when it is complete.</p>
+ <button class="btn big" id="open" type="button">Open a Form to Submit a Request</button>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Submit a request">
+<div class="panel"><button class="x" id="close" type="button" aria-label="Close">×</button>
+ <div class="card" id="formCard">
+  <label for="f-name">Your name</label><input id="f-name" autocomplete="name">
+  <label for="f-title">What do you need?</label><input id="f-title" placeholder="e.g. Ground floor printer is out of toner">
+  <label for="f-det">Details</label><textarea id="f-det" placeholder="Anything that helps us act quickly"></textarea>
+  <label>Request type</label><div class="tiles" id="types"></div>
+  <label>Priority</label><div class="seg" id="pri"></div>
+  <label for="f-room">Room or location (optional)</label><input id="f-room">
+  <div class="row" style="margin-top:22px"><button class="btn ghost" id="sug" type="button">Suggest type and priority</button><button class="btn" id="go" type="button">Send request</button></div>
+  <div class="hint" id="hint"></div>
+ </div>
+
+ <div class="card done" id="doneCard">
+  <div class="flake">🏢</div><h2>Request ready to send</h2><div class="ref" id="ref"></div>
+  <p>Your email app should have opened with the request already written and addressed to the admin team. <b>Please press send</b>, because the request only reaches them once that email is sent.</p>
+  <p class="fine" style="margin-bottom:18px">The admin will email you with the next steps and when your request is completed.</p>
+  <div class="row"><a class="btn" id="again" href="#">Open the email again</a><button class="btn ghost" id="new" type="button">Send another request</button></div>
+ </div>
+</div></div>
+<footer>Tulse Hill AP Service Hub · Created by <b>Rizwan Islam</b></footer>
+<script>
+const NOTIFY="rizwan.islam@justice.gov.uk";
+const TYPES=["Stationery and equipment","IT support","Printing and posters","Travel and expenses","Timesheet query","Annual leave","Rota amendment","Team meeting agenda","Refreshments and catering","Premises and maintenance","General admin support","Fire and PA records","Other"];
+const PRI=["Urgent","High","Normal","Low"];
+let type="General admin support",pri="Normal",lastHref="";
+const $=s=>document.querySelector(s);
+function paint(){$("#types").replaceChildren(...TYPES.map(t=>{const b=document.createElement("button");b.type="button";b.className="tile"+(t===type?" on":"");b.textContent=t;b.onclick=()=>{type=t;paint()};return b}));
+ $("#pri").replaceChildren(...PRI.map(p=>{const b=document.createElement("button");b.type="button";b.dataset.v=p;b.className=p===pri?"on":"";b.textContent=p;b.onclick=()=>{pri=p;paint()};return b}))}
+function guess(t){t=t.toLowerCase();const m=[[/laptop|password|wifi|computer|login|teams/,"IT support"],[/fire|alarm|extinguisher|pa record|evacuat/,"Fire and PA records"],[/leak|broken|boiler|door|light|repair|damp|heating/,"Premises and maintenance"],[/pen|paper|folder|stationery|toner/,"Stationery and equipment"],[/poster|print|leaflet|laminat/,"Printing and posters"],[/expense|mileage|travel|claim/,"Travel and expenses"],[/timesheet|hours|overtime/,"Timesheet query"],[/leave|holiday/,"Annual leave"],[/rota|shift|swap/,"Rota amendment"],[/agenda|team meeting/,"Team meeting agenda"],[/tea|coffee|catering|lunch|cake/,"Refreshments and catering"]];
+ return{type:(m.find(x=>x[0].test(t))||[0,"General admin support"])[1],priority:/urgent|asap|immediately|unsafe|flood|alarm|today/.test(t)?"Urgent":/soon|this week|broken|fault/.test(t)?"High":"Normal"}}
+$("#sug").onclick=async()=>{const title=$("#f-title").value,det=$("#f-det").value;if(!(title+det).trim()){$("#hint").textContent="Add a title or some details first.";return}
+ let o=guess(title+" "+det);$("#hint").textContent="Reading your request…";
+ try{const s=await claude.use("sample");if(s){const r=await s.json(`You triage staff requests at an approved premises admin office. Return only JSON {"type":one of ${JSON.stringify(TYPES)},"priority":one of ${JSON.stringify(PRI)} (Urgent only for safety, security or service-stopping issues)}.\nTitle: ${title}\nDetails: ${det}`,{modelTier:"quick"});if(r&&TYPES.includes(r.type)&&PRI.includes(r.priority))o=r}}catch(e){}
+ type=o.type;pri=o.priority;paint();$("#hint").textContent="Suggested: "+type+" · "+pri+". Change it if you disagree."};
+function mailto(r){const body=`New Service Hub request\n\nReference: ${r.ref}\nFrom: ${r.name||"(not given)"}\nType: ${r.type}\nPriority: ${r.priority}\nLocation: ${r.room||"-"}\nSubmitted: ${r.when}\n\nRequest: ${r.title}\n\nDetails:\n${r.details||"-"}`;
+ return "mailto:"+NOTIFY+"?subject="+encodeURIComponent(`[Service Hub] ${r.ref} – ${r.type} – ${r.priority}: ${r.title}`)+"&body="+encodeURIComponent(body)}
+$("#go").onclick=()=>{const title=$("#f-title").value.trim();if(!title){$("#hint").textContent="Please say what you need.";$("#f-title").focus();return}
+ const now=new Date(),r={name:$("#f-name").value.trim(),title,details:$("#f-det").value.trim(),type,priority:pri,room:$("#f-room").value.trim(),when:now.toLocaleString("en-GB"),ref:"SH-"+now.toISOString().slice(2,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,5).toUpperCase()};
+ lastHref=mailto(r);$("#ref").textContent=r.ref;$("#again").href=lastHref;$("#formCard").style.display="none";$("#doneCard").style.display="block";scrollTo(0,0);
+ const a=document.createElement("a");a.href=lastHref;document.body.append(a);try{a.click()}catch(e){}a.remove()};
+$("#new").onclick=()=>{["f-name","f-title","f-det","f-room"].forEach(i=>$("#"+i).value="");type="General admin support";pri="Normal";paint();$("#hint").textContent="";$("#doneCard").style.display="none";$("#formCard").style.display="block"};
+paint();
+(()=>{const NS="http://www.w3.org/2000/svg",layer=document.getElementById("wins");
+ const g=(p,t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+ let n=0;const mk=(x,y,w,h,on)=>{const win=g(layer,"g",{class:"win"+(on?" on":"")});if(on)win.style.animationDelay=(-(n++*1.7%6))+"s";
+  if(on)g(win,"rect",{x:x-7,y:y-7,width:w+14,height:h+14,rx:7,fill:"#ffcf7a",opacity:.14});
+  g(win,"rect",{x:x-3,y:y-3,width:w+6,height:h+6,rx:2,fill:"#d6e2f3",opacity:.9});
+  g(win,"rect",{x,y,width:w,height:h,rx:1,fill:on?"url(#lit)":"url(#dark)"});
+  g(win,"rect",{x:x+w/2-1,y,width:2,height:h,fill:"#d6e2f3",opacity:.8});
+  g(win,"rect",{x:x-6,y:y+h+3,width:w+12,height:4,rx:1,fill:"#b9c8de",opacity:.6})};
+ [1,0,1,1,0,1,1,0].forEach((o,i)=>mk(170+110*i,234,70,44,o));
+ [1,1,0,1,1,1].forEach((o,i)=>mk(170+70*i,336,62,52,o));
+ [1,0,1].forEach((o,i)=>mk(790+70*i,336,62,52,o))})();
+(()=>{const s=document.getElementById("stars");for(let i=0;i<70;i++){const d=document.createElement("i");d.className="star";const z=Math.random()*2+1;d.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*55}%;width:${z}px;height:${z}px;animation-delay:${-Math.random()*4}s;animation-duration:${2+Math.random()*3}s`;s.append(d)}})();
+(()=>{const m=document.getElementById("modal"),sc=document.querySelector(".scene");
+ const open=()=>{m.classList.add("open");document.body.style.overflow="hidden";setTimeout(()=>{const f=document.getElementById("f-name");if(f&&f.offsetParent)f.focus()},60)};
+ const close=()=>{m.classList.remove("open");document.body.style.overflow=""};
+ document.getElementById("open").onclick=open;document.getElementById("close").onclick=close;
+ m.addEventListener("click",e=>{if(e.target===m)close()});
+ addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+ ["go","new"].forEach(i=>document.getElementById(i).addEventListener("click",()=>setTimeout(()=>{m.scrollTop=0},0)));
+ const fit=()=>{const p=innerHeight>innerWidth*1.05;sc.setAttribute("viewBox",p?"260 0 780 520":"0 0 1200 520");sc.classList.toggle("p",p)};fit();addEventListener("resize",fit)})();
+</script>
+</body>
+</html>
